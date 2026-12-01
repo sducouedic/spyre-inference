@@ -34,7 +34,6 @@ def _layers(num_seqs=(1,)):
     for i in range(2):
         impl = object.__new__(SpyreAttentionImpl)
         impl.graph_key = lambda: "same"
-        impl._batched_decode_supported = lambda: True
         static_ctx[f"l{i}"] = SimpleNamespace(impl=impl)
     builder = SimpleNamespace(
         attn_bucketer=SimpleNamespace(
