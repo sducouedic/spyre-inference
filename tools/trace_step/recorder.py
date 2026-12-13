@@ -18,7 +18,10 @@ INCLUDE = (
     "/vllm/v1/attention/",
     "/vllm/v1/core/sched/output.py",
 )
-EXCLUDE = ("/spyre_inference/v1/worker/spyre/_vendored/",)
+EXCLUDE = (
+    "/spyre_inference/v1/worker/spyre/_vendored/",
+    "/spyre_inference/v1/worker/compile_guard.py",
+)
 MAX_FRAMES = 30000
 MAX_EVENTS = 3000
 PREVIEW = 8

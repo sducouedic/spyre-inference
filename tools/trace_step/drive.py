@@ -8,10 +8,11 @@ os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
 sys.path.insert(0, os.path.dirname(__file__))
 from recorder import Recorder  # noqa: E402
 
-TARGET_STEP = int(os.environ.get("TRACE_STEP", "1"))
+TARGET_STEP = int(os.environ.get("TRACE_STEP", "2"))
 OUT = os.environ.get("TRACE_OUT", "trace.json")
 MODEL = "ibm-ai-platform/micro-g3.3-8b-instruct-1b"
 
+import vllm  # noqa: E402
 from vllm import LLM, SamplingParams  # noqa: E402
 
 from spyre_inference.v1.worker.spyre.model_runner import SpyreModelRunnerV2  # noqa: E402
@@ -79,6 +80,7 @@ for o in outs:
     print(len(o.prompt_token_ids), o.outputs[0].token_ids)
 meta = {
     "model": MODEL,
+    "vllm": vllm.__version__,
     "step": TARGET_STEP,
     "prompts": prompts,
     "prompt_lens": [len(o.prompt_token_ids) for o in outs],
