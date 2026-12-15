@@ -24,6 +24,7 @@ uv run --no-sync python .claude/skills/trace-serving-path/record.py --out trace.
   tensors are not copied back, so the run's numerics and timing are not touched beyond the wrapper's overhead.
 - **Inside a compiled block** the wrapper sees only the block's inputs and outputs; trace inside the model on an
   `--enforce-eager` run, and say so on the page.
-- Wrapping cannot see a local in the middle of a function: for that, add the function that computes it, or fall back
-  to `trace-and-document-variables`' prints.
+- Wrapping cannot see a local in the middle of a function: for that, add the function that computes it, or add a
+  temporary print in your worktree, run, and remove it yourself before committing (`git diff` of the source must be
+  empty): prints are fine, as long as the owner never has to add or remove them.
 - One Spyre process at a time (CLAUDE.md): never run this next to another Spyre-backed command.
